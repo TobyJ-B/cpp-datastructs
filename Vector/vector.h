@@ -49,7 +49,7 @@ public:
       mSize = other.mSize;
       mCapacity = other.mCapacity;
       other.mData = 0;
-      other.mSize = 0;:
+      other.mSize = 0;
       other.mCapacity = 0;
     }
     return *this;
