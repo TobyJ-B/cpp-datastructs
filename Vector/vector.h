@@ -49,7 +49,7 @@ public:
       mSize = other.mSize;
       mCapacity = other.mCapacity;
       other.mData = 0;
-      other.mSize = 0;
+      other.mSize = 0;:
       other.mCapacity = 0;
     }
     return *this;
@@ -62,6 +62,18 @@ public:
     mData[mSize] = std::move(value);
     mSize++;
   }
+
+	void resize(size_t size){
+		mSize = size;
+	}
+
+	void shrink_to_fit(){
+		if(mSize == mCapacity)
+			return;
+
+		ReAlloc(mSize ? mSize : 1);
+		
+	}
 
   size_t size() const { return mSize; }
 
