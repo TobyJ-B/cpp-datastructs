@@ -1,6 +1,7 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
+#include <cassert>
 #include <iostream>
 #include <new>
 
@@ -63,17 +64,42 @@ public:
     mSize++;
   }
 
-	void resize(size_t size){
-		mSize = size;
-	}
+  T &front() {
+    assert(mSize > 0 && "Vector is empty");
+    return mData[0];
+  }
 
-	void shrink_to_fit(){
-		if(mSize == mCapacity)
-			return;
+  T &back() {
+    assert(mSize > 0 && "Vector is empty");
+    return mData[mSize - 1];
+  }
 
-		ReAlloc(mSize ? mSize : 1);
-		
-	}
+  const T &front() const {
+    assert(mSize > 0 && "Vector is empty");
+    return mData[0];
+  }
+
+  const T &back() const {
+    assert(mSize > 0 && "Vector is empty");
+    return mData[mSize - 1];
+  }
+
+  T *begin() { return mData; }
+
+  T *end() { return mData + mSize; }
+
+  const T *begin() const { return mData; }
+
+  const T *end() const { return mData + mSize; }
+
+  void resize(size_t size) { mSize = size; }
+
+  void shrink_to_fit() {
+    if (mSize == mCapacity)
+      return;
+
+    ReAlloc(mSize ? mSize : 1);
+  }
 
   size_t size() const { return mSize; }
 
