@@ -16,7 +16,7 @@ public:
 
   Vector(const Vector &other) {
     ReAlloc(other.mCapacity);
-    for (size_t i; i < other.mSize; i++) {
+    for (size_t i = 0; i < other.mSize; i++) {
       new (&mData[i]) T(other.mData[i]);
     }
     mSize = other.mSize;

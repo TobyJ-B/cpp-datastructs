@@ -13,6 +13,9 @@ int main() {
   vector.push_back("First");
   vector.push_back("Second");
   vector.push_back("Third");
+  vector.push_back("First");
+  vector.push_back("Second");
+  vector.push_back("Third");
 
 	printVector(vector);
 
